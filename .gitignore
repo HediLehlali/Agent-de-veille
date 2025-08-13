@@ -1,0 +1,43 @@
+# Environnement virtuel Python
+environnement/
+env/
+venv/
+.venv/
+
+# Fichiers Python compilés
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Fichiers temporaires
+*.log
+*.tmp
+*.temp
+
+# Dossiers de cache et data temporaires
+data/
+cache/
+
+# Modèles lourds (éviter de versionner)
+models/
+
+# Fichiers PDF générés
+*.pdf
+
+# Configuration locale (par exemple variables d'environnement)
+.env
+.env.local
+.env.*.local
+
+# IDEs et éditeurs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Autres
+.DS_Store
+Thumbs.db
