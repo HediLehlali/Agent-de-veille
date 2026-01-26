@@ -1,6 +1,5 @@
 # src/collect.py
-import feedparser
-from bs4 import BeautifulSoup
+from feed_parser import parse_multiple_feeds
 import json
 from datetime import datetime
 
@@ -22,36 +21,25 @@ def contains_keyword(text, keywords):
     text_lower = text.lower()
     return any(keyword.lower() in text_lower for keyword in keywords)
 
-def parse_feed(url):
-    """Récupère et nettoie un flux RSS"""
-    feed = feedparser.parse(url)
-    articles = []
-    
-    for entry in feed.entries:
-        summary = BeautifulSoup(entry.get("summary", ""), "html.parser").get_text()
-        title = entry.get("title", "")
-        
-        # Filtrage par mots-clés
-        if contains_keyword(title + " " + summary, KEYWORDS):
-            articles.append({
-                "title": title,
-                "link": entry.get("link"),
-                "published": entry.get("published", ""),
-                "summary": summary,
-                "source": url
-            })
-    return articles
+def filter_articles_by_keywords(articles, keywords):
+    """Filtre les articles selon les mots-clés"""
+    filtered = []
+    for article in articles:
+        title = article.get("title", "")
+        summary = article.get("summary", "")
+        if contains_keyword(title + " " + summary, keywords):
+            filtered.append(article)
+    return filtered
 
 def collect_all_feeds():
     """Collecte et filtre tous les flux"""
-    all_articles = []
-    for url in RSS_FEEDS:
-        try:
-            articles = parse_feed(url)
-            all_articles.extend(articles)
-        except Exception as e:
-            print(f"Erreur lors du traitement de {url}: {e}")
-    return all_articles
+    # Utiliser le nouveau feedparser pour récupérer tous les articles
+    all_articles = parse_multiple_feeds(RSS_FEEDS, max_retries=3)
+    
+    # Filtrer par mots-clés
+    filtered_articles = filter_articles_by_keywords(all_articles, KEYWORDS)
+    
+    return filtered_articles
 
 def save_to_json(data, filename=None):
     """Sauvegarde les données collectées au format JSON"""

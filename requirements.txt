@@ -1,3 +1,5 @@
 llama-cpp-python
 python-dotenv
 reportlab
+feedparser
+beautifulsoup4
